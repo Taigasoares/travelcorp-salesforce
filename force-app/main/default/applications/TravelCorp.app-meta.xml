@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+<label>TravelCorp</label><description>Gestão da agência de viagens TravelCorp</description>
+<brand><headerColor>#0B5CAB</headerColor><shouldOverrideOrgTheme>false</shouldOverrideOrgTheme></brand>
+<formFactors>Small</formFactors><formFactors>Large</formFactors><isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+<isNavPersonalizationDisabled>false</isNavPersonalizationDisabled><isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+<navType>Standard</navType><tabs>Cliente__c</tabs><tabs>Destino__c</tabs><tabs>Pacote_de_Viagem__c</tabs><tabs>Reserva__c</tabs><tabs>Atividade_Turistica__c</tabs><tabs>Pacote_Atividade__c</tabs><tabs>standard-report</tabs><tabs>standard-Dashboard</tabs>
+<uiType>Lightning</uiType></CustomApplication>

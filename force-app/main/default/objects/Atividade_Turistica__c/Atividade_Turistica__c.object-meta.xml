@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+<label>Atividade Turística</label><pluralLabel>Atividades Turísticas</pluralLabel><description>Atividades turísticas que podem compor pacotes</description>
+<nameField><label>Nome da Atividade</label><type>Text</type></nameField>
+<deploymentStatus>Deployed</deploymentStatus><sharingModel>ReadWrite</sharingModel>
+<enableActivities>true</enableActivities><enableHistory>true</enableHistory><enableReports>true</enableReports><enableSearch>true</enableSearch>
+<enableBulkApi>true</enableBulkApi><enableSharing>true</enableSharing><enableStreamingApi>true</enableStreamingApi><enableFeeds>false</enableFeeds>
+<allowInChatterGroups>false</allowInChatterGroups><compactLayoutAssignment>SYSTEM</compactLayoutAssignment><visibility>Public</visibility>
+</CustomObject>

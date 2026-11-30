@@ -1,2 +1,65 @@
-# travelcorp-salesforce
-TravelCorp: app Salesforce de agência de viagens (modelagem de dados, fórmulas, roll-up e permissões)
+# TravelCorp — App Salesforce para agência de viagens
+
+Projeto prático do curso **Administração Salesforce** (Parte 01: modelagem de dados), construído numa org Developer Edition.
+
+A TravelCorp precisa controlar clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados no Salesforce, com relacionamentos, fórmulas, totalização automática e permissões.
+
+## Modelo de dados
+
+```mermaid
+erDiagram
+    Destino__c ||--o{ Pacote_de_Viagem__c : "Master-Detail"
+    Cliente__c ||--o{ Reserva__c : "Master-Detail"
+    Pacote_de_Viagem__c ||--o{ Reserva__c : "Master-Detail"
+    User ||--o{ Cliente__c : "Lookup"
+    Pacote_de_Viagem__c ||--o{ Pacote_Atividade__c : "Lookup"
+    Atividade_Turistica__c ||--o{ Pacote_Atividade__c : "Lookup"
+```
+
+| Objeto | Função | Campos principais |
+|---|---|---|
+| Cliente | Quem compra a viagem | CPF, E-mail, Data de Nascimento, Cliente VIP?, Idade (fórmula), Usuário responsável |
+| Destino | Cidade/país de viagem | País, Continente, Pontos Turísticos, Ativo? |
+| Pacote de Viagem | Produto vendido | Preço Base, Duração, Nível de Luxo, Preço Total (fórmula), Número de Reservas (roll-up) |
+| Reserva | Venda de um pacote a um cliente | Numeração automática (R-0001), Data/Hora, Status, Valor Pago, Quantidade de membros |
+| Atividade Turística | Passeio opcional | Duração Estimada, Custo Adicional |
+| Pacote-Atividade | Objeto de junção (N:N) entre Pacote e Atividade | Ordem de Exibição, Inclusa por padrão? |
+
+## Decisões de modelagem
+
+- **Reserva como junção Master-Detail** entre Cliente e Pacote: uma reserva não existe sem cliente e pacote, e o Master-Detail permite o roll-up de reservas no pacote.
+- **Pacote → Destino em Master-Detail**: todo pacote pertence a um destino.
+- **Pacote-Atividade com Lookups**: uma atividade pode existir sozinha e ser usada em vários pacotes.
+- **Idade**: `FLOOR((TODAY() - Data_de_Nascimento__c) / 365.2425)`.
+- **Preço Total**: `Preco_Base__c * Duracao__c` (o material não definia o cálculo; escolhi preço por dia × duração).
+- **Número de Reservas**: resumo de totalização (COUNT) das reservas do pacote.
+- **Permission Set `TravelCorp_Admin`**: acesso aos objetos sem alterar perfis.
+
+## Testes (card 10)
+
+Registros de teste: 3 destinos, 3 pacotes, 3 clientes, 4 atividades, 4 vínculos Pacote-Atividade e 3 reservas.
+
+| Pacote | Preço Base × Duração | Preço Total | Nº de Reservas |
+|---|---|---|---|
+| Rio Essencial 5 dias | 450 × 5 | 2.250 | 2 |
+| Paris Romântica 7 dias | 1.200 × 7 | 8.400 | 1 |
+| Tóquio Cultural 10 dias | 900 × 10 | 9.000 | 0 |
+
+![Registro de pacote no app TravelCorp](docs/images/pacote-rio.png)
+
+## Como implantar numa org
+
+```bash
+sf org login web --alias travelcorp
+sf project deploy start --source-dir force-app --target-org travelcorp
+sf org assign permset --name TravelCorp_Admin --target-org travelcorp
+python3 scripts/seed.py   # opcional: dados de teste
+```
+
+## Ferramentas
+
+Salesforce Lightning, Object Manager, Salesforce CLI (`sf`), metadados Salesforce DX.
+
+## Próximas etapas
+
+As próximas partes do curso vão adicionar list views, layouts e páginas Lightning, automações com Flow e permissões.

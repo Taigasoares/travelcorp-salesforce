@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+<label>Reserva</label><pluralLabel>Reservas</pluralLabel><description>Reservas de clientes em pacotes de viagem</description>
+<nameField><label>Nome da Reserva</label><type>AutoNumber</type><displayFormat>R-{0000}</displayFormat><startingNumber>1</startingNumber></nameField>
+<deploymentStatus>Deployed</deploymentStatus><sharingModel>ControlledByParent</sharingModel>
+<enableActivities>true</enableActivities><enableHistory>true</enableHistory><enableReports>true</enableReports><enableSearch>true</enableSearch>
+<enableBulkApi>true</enableBulkApi><enableSharing>true</enableSharing><enableStreamingApi>true</enableStreamingApi><enableFeeds>false</enableFeeds>
+<allowInChatterGroups>false</allowInChatterGroups><compactLayoutAssignment>SYSTEM</compactLayoutAssignment><visibility>Public</visibility>
+</CustomObject>

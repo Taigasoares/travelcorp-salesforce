@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Idade__c</fullName><label>Idade</label><type>Number</type><precision>18</precision><scale>0</scale><formula>FLOOR((TODAY() - Data_de_Nascimento__c) / 365.2425)</formula><formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs></CustomField>
