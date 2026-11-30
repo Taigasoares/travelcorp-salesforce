@@ -5,7 +5,10 @@ def create(obj, **v):
     d = json.loads(r.stdout)
     if d.get('status') != 0: raise SystemExit(f'{obj}: {d.get("message")}')
     print(obj, d['result']['id']); return d['result']['id']
-uid = json.loads(subprocess.run(['sf','data','query','-q',"SELECT Id FROM User WHERE Username='tiagosoares630@gmail.com'",'-o','travelcorp','--json'],capture_output=True,text=True).stdout)['result']['records'][0]['Id']
+def sfjson(*args):
+    return json.loads(subprocess.run(['sf', *args, '-o', 'travelcorp', '--json'], capture_output=True, text=True).stdout)['result']
+username = sfjson('org', 'display')['username']
+uid = sfjson('data', 'query', '-q', f"SELECT Id FROM User WHERE Username='{username}'")['records'][0]['Id']
 rio = create('Destino__c', Name='Rio de Janeiro', Pais__c='Brasil', Continente__c='América do Sul', Pontos_Turisticos__c='Cristo Redentor, Pão de Açúcar, Praia de Copacabana', Ativo__c='true')
 par = create('Destino__c', Name='Paris', Pais__c='França', Continente__c='Europa', Pontos_Turisticos__c='Torre Eiffel, Museu do Louvre, Arco do Triunfo', Ativo__c='true')
 tok = create('Destino__c', Name='Tóquio', Pais__c='Japão', Continente__c='Ásia', Pontos_Turisticos__c='Shibuya, Templo Senso-ji, Monte Fuji', Ativo__c='true')
