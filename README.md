@@ -1,8 +1,8 @@
 # TravelCorp — App Salesforce para agência de viagens
 
-Projeto prático do curso **Administração Salesforce** (Parte 01: modelagem de dados), construído numa org Developer Edition.
+Projeto prático guiado da formação **Administração Salesforce**, desenvolvido numa org Developer Edition com apoio de IA.
 
-A TravelCorp precisa controlar clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados no Salesforce, com relacionamentos, fórmulas, totalização automática e permissões.
+A TravelCorp controla clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados com relacionamentos, fórmulas, totalização automática, layouts, list views, navegação e permissões.
 
 ## Modelo de dados
 
@@ -35,7 +35,15 @@ erDiagram
 - **Número de Reservas**: resumo de totalização (COUNT) das reservas do pacote.
 - **Permission Set `TravelCorp_Admin`**: acesso aos objetos sem alterar perfis.
 
-## Testes (card 10)
+## Experiência no Lightning
+
+- Aplicativo TravelCorp com navegação para os seis objetos, Relatórios e Painéis.
+- List views com os campos mais úteis de cada objeto.
+- Page Layouts organizados em seções, com campos editáveis e calculados.
+- Listas relacionadas para navegar entre pacotes, reservas e atividades.
+- Fórmulas e roll-up summaries apresentados como campos somente leitura.
+
+## Dados de demonstração
 
 Registros de teste: 3 destinos, 3 pacotes, 3 clientes, 4 atividades, 4 vínculos Pacote-Atividade e 3 reservas.
 
@@ -45,7 +53,7 @@ Registros de teste: 3 destinos, 3 pacotes, 3 clientes, 4 atividades, 4 vínculos
 | Paris Romântica 7 dias | 1.200 × 7 | 8.400 | 1 |
 | Tóquio Cultural 10 dias | 900 × 10 | 9.000 | 0 |
 
-![Registro de pacote no app TravelCorp](docs/images/pacote-rio.png)
+![Registro de pacote no app TravelCorp](docs/images/travelcorp-registro-pacote.png)
 
 ## Como implantar numa org
 
@@ -62,4 +70,4 @@ Salesforce Lightning, Object Manager, Salesforce CLI (`sf`), metadados Salesforc
 
 ## Próximas etapas
 
-As próximas partes do curso vão adicionar list views, layouts e páginas Lightning, automações com Flow e permissões.
+Evoluir o app com regras de validação, automações simples, Flow e refinamento de permissões.
