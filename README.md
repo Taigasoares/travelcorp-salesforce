@@ -1,6 +1,6 @@
 # TravelCorp — App Salesforce para agência de viagens
 
-Projeto prático guiado da formação **Administração Salesforce**, desenvolvido numa org Developer Edition com apoio de IA.
+Projeto prático guiado da formação **Administração Salesforce**, desenvolvido por mim numa org Developer Edition, com IA como ferramenta de apoio à arquitetura, documentação e validação.
 
 A TravelCorp controla clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados com relacionamentos, fórmulas, totalização automática, layouts, list views, navegação e permissões.
 
