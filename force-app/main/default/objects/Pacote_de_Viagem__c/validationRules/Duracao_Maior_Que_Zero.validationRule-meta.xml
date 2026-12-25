@@ -3,7 +3,7 @@
     <fullName>Duracao_Maior_Que_Zero</fullName>
     <active>true</active>
     <description>A duração do pacote precisa ser de pelo menos um dia.</description>
-    <errorConditionFormula>AND(NOT(ISBLANK(Duracao__c)), Duracao__c &lt; 1)</errorConditionFormula>
+    <errorConditionFormula>OR(ISBLANK(Duracao__c), Duracao__c &lt; 1)</errorConditionFormula>
     <errorDisplayField>Duracao__c</errorDisplayField>
-    <errorMessage>A duração do pacote precisa ser de pelo menos 1 dia.</errorMessage>
+    <errorMessage>Informe a duração do pacote, com pelo menos 1 dia.</errorMessage>
 </ValidationRule>

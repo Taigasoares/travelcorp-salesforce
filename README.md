@@ -52,8 +52,8 @@ erDiagram
 |---|---|---|
 | Reserva | `Valor_Pago_Nao_Negativo` | Valor pago negativo |
 | Reserva | `Reserva_Paga_Exige_Valor` | Marcar a reserva como Paga sem valor pago |
-| Reserva | `Quantidade_Minima_de_Membros` | Reserva com menos de 1 membro |
-| Pacote de Viagem | `Duracao_Maior_Que_Zero` | Pacote com duração menor que 1 dia |
+| Reserva | `Quantidade_Minima_de_Membros` | Reserva sem quantidade de membros ou com menos de 1 |
+| Pacote de Viagem | `Duracao_Maior_Que_Zero` | Pacote sem duração ou com menos de 1 dia |
 
 ## Relatórios e dashboard
 

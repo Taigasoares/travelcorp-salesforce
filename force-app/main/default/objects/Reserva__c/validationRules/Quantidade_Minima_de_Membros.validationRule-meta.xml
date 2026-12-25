@@ -3,7 +3,7 @@
     <fullName>Quantidade_Minima_de_Membros</fullName>
     <active>true</active>
     <description>A reserva precisa ter pelo menos um viajante.</description>
-    <errorConditionFormula>AND(NOT(ISBLANK(Quantidade_de_Membros__c)), Quantidade_de_Membros__c &lt; 1)</errorConditionFormula>
+    <errorConditionFormula>OR(ISBLANK(Quantidade_de_Membros__c), Quantidade_de_Membros__c &lt; 1)</errorConditionFormula>
     <errorDisplayField>Quantidade_de_Membros__c</errorDisplayField>
-    <errorMessage>A reserva precisa ter pelo menos 1 membro.</errorMessage>
+    <errorMessage>Informe a quantidade de membros, com pelo menos 1.</errorMessage>
 </ValidationRule>
