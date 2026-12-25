@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reserva_Paga_Exige_Valor</fullName>
+    <active>true</active>
+    <description>Reserva com status Paga precisa ter valor pago informado.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Status_da_Reserva__c, &quot;Paga&quot;), OR(ISBLANK(Valor_Pago__c), Valor_Pago__c &lt;= 0))</errorConditionFormula>
+    <errorDisplayField>Valor_Pago__c</errorDisplayField>
+    <errorMessage>Informe o valor pago para marcar a reserva como Paga.</errorMessage>
+</ValidationRule>

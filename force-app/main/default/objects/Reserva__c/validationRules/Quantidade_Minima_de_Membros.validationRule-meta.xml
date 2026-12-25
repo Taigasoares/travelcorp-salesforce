@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantidade_Minima_de_Membros</fullName>
+    <active>true</active>
+    <description>A reserva precisa ter pelo menos um viajante.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Quantidade_de_Membros__c)), Quantidade_de_Membros__c &lt; 1)</errorConditionFormula>
+    <errorDisplayField>Quantidade_de_Membros__c</errorDisplayField>
+    <errorMessage>A reserva precisa ter pelo menos 1 membro.</errorMessage>
+</ValidationRule>

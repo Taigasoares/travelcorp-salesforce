@@ -2,7 +2,7 @@
 
 Projeto prático guiado da formação **Administração Salesforce**, desenvolvido por mim numa org Developer Edition, com IA como ferramenta de apoio à arquitetura, documentação e validação.
 
-A TravelCorp controla clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados com relacionamentos, fórmulas, totalização automática, layouts, list views, navegação e permissões.
+A TravelCorp controla clientes, destinos, pacotes de viagem, reservas e atividades turísticas. O app organiza esses dados com relacionamentos, fórmulas, totalização automática, regras de validação, layouts, list views, uma Lightning Record Page com Dynamic Forms, relatórios, um dashboard e permissões.
 
 ## Modelo de dados
 
@@ -42,6 +42,26 @@ erDiagram
 - Page Layouts organizados em seções, com campos editáveis e calculados.
 - Listas relacionadas para navegar entre pacotes, reservas e atividades.
 - Fórmulas e roll-up summaries apresentados como campos somente leitura.
+- Lightning Record Page de Pacote de Viagem com Dynamic Forms: destaque com destino, nível de luxo, preço total e número de reservas, e seção de campos configurada direto na página.
+
+![Record Page de Pacote de Viagem com Dynamic Forms](docs/images/travelcorp-record-page.png)
+
+## Regras de validação
+
+| Objeto | Regra | O que impede |
+|---|---|---|
+| Reserva | `Valor_Pago_Nao_Negativo` | Valor pago negativo |
+| Reserva | `Reserva_Paga_Exige_Valor` | Marcar a reserva como Paga sem valor pago |
+| Reserva | `Quantidade_Minima_de_Membros` | Reserva com menos de 1 membro |
+| Pacote de Viagem | `Duracao_Maior_Que_Zero` | Pacote com duração menor que 1 dia |
+
+## Relatórios e dashboard
+
+- **Reservas por Status**: relatório resumido com a quantidade de reservas em cada status.
+- **Receita por Pacote**: relatório resumido com a soma do valor pago por pacote.
+- **Visão Geral TravelCorp**: dashboard com os dois relatórios e a receita total.
+
+![Dashboard Visão Geral TravelCorp](docs/images/travelcorp-dashboard.png)
 
 ## Dados de demonstração
 
@@ -70,4 +90,4 @@ Salesforce Lightning, Object Manager, Salesforce CLI (`sf`), metadados Salesforc
 
 ## Próximas etapas
 
-Evoluir o app com regras de validação, automações simples, Flow e refinamento de permissões.
+Evoluir o app com automações simples, Flow e refinamento de permissões.
