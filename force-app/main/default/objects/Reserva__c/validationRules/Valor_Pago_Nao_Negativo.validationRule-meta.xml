@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_Pago_Nao_Negativo</fullName>
+    <active>true</active>
+    <description>Impede valor pago negativo.</description>
+    <errorConditionFormula>Valor_Pago__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Valor_Pago__c</errorDisplayField>
+    <errorMessage>O valor pago não pode ser negativo.</errorMessage>
+</ValidationRule>
